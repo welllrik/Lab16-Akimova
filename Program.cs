@@ -33,3 +33,60 @@ foreach (int point in points)
 {
     Console.WriteLine(point);
 }
+
+
+
+int[] aaa = { 4, 5, 3, 5, 4, 2 };
+
+for (int i = 0; i < aaa.Length - 1; i++)
+{
+    for (int j = 0; j < aaa.Length - 1 - i; j++)
+    {
+        if (aaa[j] < aaa[j + 1])
+        {
+            int temp = aaa[j];
+            aaa[j] = aaa[j + 1];
+            aaa[j + 1] = temp;
+        }
+    }
+}
+
+foreach (int score in aaa)
+{
+    Console.WriteLine(score);
+}
+
+
+int[] GenerateScheduleSlots(int lessonsCount)
+{
+    int[] slots = new int[lessonsCount];
+    for (int i = 0; i < lessonsCount; i++)
+    {
+        slots[i] = i + 1;
+    }
+    return slots;
+}
+
+int[] GenerateEvenSlots(int lessonsCount)
+{
+    int[] slots = new int[lessonsCount];
+    for (int i = 0; i < lessonsCount; i++)
+    {
+        slots[i] = 2 * (i + 1);
+    }
+    return slots;
+}
+
+int[] slots = GenerateScheduleSlots(6);
+foreach (int slot in slots)
+{
+    Console.WriteLine(slot);
+}
+
+Console.WriteLine("---");
+
+int[] evenSlots = GenerateEvenSlots(6);
+foreach (int slot in evenSlots)
+{
+    Console.WriteLine(slot);
+}
