@@ -90,3 +90,105 @@ foreach (int slot in evenSlots)
 {
     Console.WriteLine(slot);
 }
+
+
+
+int[] values = { 4, 5, 3, 5, 4, 2 };
+
+Array.Sort(values);
+
+foreach (int value in values)
+{
+    Console.WriteLine(value);
+}
+
+
+Console.Write("Введите число N: ");
+int n = int.Parse(Console.ReadLine()!);
+
+int[] squares = new int[n];
+
+for (int i = 0; i < n; i++)
+{
+    squares[i] = (i + 1) * (i + 1);
+}
+
+foreach (int square in squares)
+{
+    Console.WriteLine(square);
+}
+
+
+int[] numbers = { 5, -3, 8, -1, 0, -7 };
+
+for (int i = 0; i < numbers.Length; i++)
+{
+    if (numbers[i] < 0)
+    {
+        numbers[i] = 0;
+    }
+}
+
+foreach (int number in numbers)
+{
+    Console.WriteLine(number);
+}
+
+
+Console.Write("Введите свою фамилию: ");
+string surname = Console.ReadLine()!.Trim();
+
+if (string.IsNullOrEmpty(surname))
+{
+    Console.WriteLine("Фамилия не введена. Завершение работы.");
+    return;
+}
+
+Random rnd = new(surname.GetHashCode() + DateTime.Now.DayOfYear);
+
+var assigned = Enumerable.Range(1, 10)
+    .OrderBy(_ => rnd.Next())
+    .Take(2)
+    .OrderBy(x => x)
+    .ToList();
+
+Console.WriteLine($"Задачи: №{assigned[0]} и №{assigned[1]}");
+
+
+
+int[] GenerateFibonacci(int n)
+{
+    int[] fib = new int[n];
+    fib[0] = 1;
+    fib[1] = 1;
+
+    for (int i = 2; i < n; i++)
+    {
+        fib[i] = fib[i - 1] + fib[i - 2];
+    }
+
+    return fib;
+}
+
+int[] fibonacci = GenerateFibonacci(8);
+
+foreach (int number in fibonacci)
+{
+    Console.WriteLine(number);
+}
+
+
+
+int[] bbb = { 1, 2, 3, 4, 5, 6, 7 };
+
+for (int i = 0; i < bbb.Length / 2; i++)
+{
+    int temp = bbb[i];
+    bbb[i] = bbb[bbb.Length - 1 - i];
+    bbb[bbb.Length - 1 - i] = temp;
+}
+
+foreach (int number in bbb)
+{
+    Console.WriteLine(number);
+}
