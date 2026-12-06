@@ -192,3 +192,30 @@ foreach (int number in bbb)
 {
     Console.WriteLine(number);
 }
+
+
+
+string[] names = { "Анна", "Борис", "Вера", "Глеб", "Дина" };
+int[] scores = { 78, 92, 85, 67, 92 };
+
+for (int i = 0; i < scores.Length - 1; i++)
+{
+    for (int j = 0; j < scores.Length - 1 - i; j++)
+    {
+        if (scores[j] < scores[j + 1])
+        {
+            int tempScore = scores[j];
+            scores[j] = scores[j + 1];
+            scores[j + 1] = tempScore;
+
+            string tempName = names[j];
+            names[j] = names[j + 1];
+            names[j + 1] = tempName;
+        }
+    }
+}
+
+for (int i = 0; i < names.Length; i++)
+{
+    Console.WriteLine($"{i + 1}. {names[i]} — {scores[i]}");
+}
